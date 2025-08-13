@@ -1,0 +1,47 @@
+<cds-card class="p-4 space-y-4">
+  <cds-card-header>
+    <h2 class="text-xl font-bold">Đặt bàn nhà hàng</h2>
+  </cds-card-header>
+  <cds-card-content cds-layout="grid gap:sm" >
+   <cds-button status="primary" (click)="moModalDatBan()">+ Thêm đặt bàn</cds-button>
+    <!-- KHUNG 1 -->
+    <!-- <div cds-layout="col:start-1 col:end-6">
+      <app-ban-grid (banDaChon)="xuLyChonBan($event)"></app-ban-grid>
+    </div> -->
+
+    <!-- KHUNG 2 -->
+    <!-- <div cds-layout="col:start-6 col:end-13">
+        <app-datban-form [banDangChon]="banDangChon" (onThem)="xuLyThemPhieu($event)"></app-datban-form>
+      </div> -->
+      <!-- <cds-divider class="demo-divider" orientation="vertical"></cds-divider> -->
+      <!-- KHUNG 3 -->
+      <div cds-layout="col:start-1 col:end-13">
+        <app-datban-list></app-datban-list>
+      </div>
+    
+  </cds-card-content>
+</cds-card>
+
+<cds-modal *ngIf="modalDatBanOpen" (closeChange)="modalDatBanOpen = false"   size="lg">
+  <cds-modal-header>Thêm/Chỉnh sửa đặt bàn</cds-modal-header>
+  <cds-modal-content>
+    <div cds-layout="grid gap:md">
+      <!-- KHUNG 1 -->
+      <div cds-layout="col:12">
+        <app-ban-grid (banDaChon)="xuLyChonBan($event)"></app-ban-grid>
+      </div>
+
+      <!-- KHUNG 2 -->
+      <div cds-layout="col:12">
+        <app-datban-form
+          [banDangChon]="banDangChon"
+          (onThem)="luuPhieu($event)">
+        </app-datban-form>
+      </div>
+    </div>
+  </cds-modal-content>
+  <cds-modal-actions>
+      <cds-button (click)="them()"><cds-icon shape="floppy"></cds-icon> Lưu</cds-button>
+    <cds-button status="neutral" (click)="modalDatBanOpen = false"><cds-icon shape="times"></cds-icon>Hủy</cds-button> 
+  </cds-modal-actions>
+</cds-modal>

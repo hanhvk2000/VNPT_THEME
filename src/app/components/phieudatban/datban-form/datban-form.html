@@ -1,0 +1,38 @@
+<!-- <h3>Thông tin đặt bàn</h3> -->
+
+<fieldset>
+  <legend>Thông tin khách hàng</legend>
+  <form class="flex flex-col gap-3">
+    <cds-form-group layout="vertical" cds-layout="container:lg">
+      <div cds-layout="grid cols@xs:6 gap:lg">
+        <cds-input layout="vertical">
+          <label>Mã phiếu</label>
+          <input type="text" [(ngModel)]="thongTin.maKhach" name="maKhach" />
+        </cds-input>
+        <cds-input layout="vertical">
+          <label>Tên khách hàng</label>
+          <input type="text" [(ngModel)]="thongTin.tenKhach" name="tenKhach" />
+        </cds-input>
+      </div>
+      <div cds-layout="grid cols@xs:4 gap:lg">
+        <cds-date>
+          <label>Ngày</label>
+          <input type="date" value="2018-07-22" min="2018-01-01" max="2078-12-31" />
+          <cds-control-message>message text</cds-control-message>
+        </cds-date>
+
+        <cds-time>
+          <label>Giờ</label>
+          <input type="time" min="09:00" max="18:00" value="11:00" />
+          <cds-control-message>message text</cds-control-message>
+        </cds-time>
+        <cds-input layout="vertical">
+          <label>Số người</label>
+          <input type="number" [(ngModel)]="thongTin.soNguoi" name="soNguoi" />
+        </cds-input>
+      </div>
+
+    
+    </cds-form-group>
+  </form>
+</fieldset>

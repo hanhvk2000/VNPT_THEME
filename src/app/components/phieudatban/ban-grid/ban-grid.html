@@ -1,0 +1,24 @@
+<fieldset>
+  <legend>Chọn bàn</legend>
+<div class="table-container">
+  <div class="grid-table">
+    <div class="cell-icon"
+      *ngFor="let b of bans"
+      [ngClass]="getStatusClass(b.TrangThai)"
+      (click)="chonBan(b)" >
+      <cds-icon shape="store" size="lg"></cds-icon>
+      <div class="ban-label">{{ b.TenBan }}</div>
+       <div *ngIf="b.countdown !== undefined" class="countdown">
+      {{ b.countdown }}s
+    </div>
+    </div>
+  </div>
+</div>
+<hr/>
+<div class="grid gap:md">
+   
+ <cds-icon cds-layout="col:4" shape="my-square" style="--color: #2ecc71; --size: 12px;"></cds-icon><span style="color: white;">&nbsp;Chưa đặt&nbsp;&nbsp;</span>
+ <cds-icon cds-layout="col:4" shape="my-square" style="--color: #ebce5d; --size: 12px;"></cds-icon><span style="color: white;">&nbsp;Đang chờ&nbsp;&nbsp;</span>
+  <cds-icon   cds-layout="col:4" shape="my-square" style="--color: #c05e08; --size: 12px;"> </cds-icon><span style="color: white;">&nbsp;Đã đặt&nbsp;</span>
+</div>
+</fieldset>

@@ -1,0 +1,145 @@
+<!-- <section cds-theme="dark" cds-layout="vertical gap:lg"> -->
+<cds-card class="p-4 w-full">
+  <cds-card-header class="text-lg font-semibold mb-2">
+    <span class="chu">
+      <cds-icon shape="user" size="sm" status="info"></cds-icon>&nbsp;Danh sách nhân viên
+    </span>
+  </cds-card-header>
+  <cds-card-content>
+    <div class="toolbar">
+      <cds-button status="success" size="sm" (click)="onAdd()">
+        <cds-icon shape="plus" solid></cds-icon>Thêm
+      </cds-button>
+    </div>
+    <table cds-table="border:row border:outside compact"  class="table table-bordered table-striped w-full text-sm">
+      <!-- <caption>
+        Largest moons in the solar system
+      </caption> -->
+      <thead class="bg-gray-100 text-left">
+        <tr>
+          <th>#</th>
+          <th>MaNV</th>
+          <th>Họ tên</th>
+          <th>Tuổi</th>
+          <th>Phái</th>
+          <th>Địa chỉ</th>
+          <th>SĐT</th>
+          <th>Email</th>
+          <th>Chức vụ</th>
+          <th>Trạng thái</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let nv of danhSachNV ; let i = index">
+          <td>{{ i + 1 + (currentPage - 1) * pageSize }}</td>
+          <td>{{ nv.MaNV }}</td>
+          <td>{{ nv.tennv }}</td>
+          <td>{{ nv.Tuoi }}</td>
+          <td>{{ nv.phai }}</td>
+          <td>{{ nv.diachi }}</td>
+          <td>{{ nv.sdt }}</td>
+          <td>{{ nv.email }}</td>
+          <td>{{ nv.chucvu }}</td>
+          <td>
+            <cds-badge status="success">{{ nv.trangthai }}</cds-badge>
+          </td>
+          <td>
+            <button class="btn-icon" (click)="onEdit(nv)" title="Chỉnh sửa">
+              <cds-icon shape="note" solid></cds-icon>
+            </button>
+            <button class="btn-icon btn-danger" (click)="onDelete(nv)" title="Xoá">
+              <cds-icon shape="trash" solid class="icon-danger"></cds-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </cds-card-content>
+  <cds-card-footer class="d-flex justify-content-end">
+    <div cds-layout="m-y:lg">
+      <cds-pagination aria-label="pagination" class="show-pages outline-pagination-items">
+        <cds-pagination-button action="first" aria-label="go to first" [disabled]="currentPage === 1" (click)="goToFirst()"></cds-pagination-button>
+        <cds-pagination-button action="prev" aria-label="go to previous" [disabled]="currentPage === 1"
+          (click)="goToPrevious()"></cds-pagination-button>
+        <span aria-label="current page">{{ currentPage }} / {{ totalPages }}</span>
+        <cds-pagination-button action="next" aria-label="go to next" [disabled]="currentPage === totalPages"
+          (click)="goToNext()"></cds-pagination-button>
+        <cds-pagination-button action="last" aria-label="go to last" [disabled]="currentPage === totalPages"
+          (click)="goToLast()"></cds-pagination-button>
+      </cds-pagination>
+    </div>
+  </cds-card-footer>
+
+</cds-card>
+<cds-modal *ngIf="modalOpen" (closeChange)="modalOpen = false">
+  <cds-modal-header>
+    <div class="custom-modal-header">
+      <cds-icon shape="plus-circle" solid></cds-icon>
+      {{ isEdit ? 'Sửa nhân viên' : 'Thêm nhân
+      viên' }}
+    </div>
+  </cds-modal-header>
+  <cds-modal-content>
+    <form [formGroup]="frmNhanVien">
+      <cds-form-group layout="vertical" cds-layout="container:sm">
+        <div cds-layout="grid  gap:lg">
+          <cds-input cds-layout="col@xs:6 col@sm:4">
+            <label for="ma">Mã nhân viên</label>
+            <input type="text" placeholder="Mã nhân viên" formControlName="ma" readonly />
+          </cds-input>
+          <cds-input cds-layout="col@xs:6 col@sm:8">
+            <label for="hoten">Họ tên</label>
+            <input type="text" formControlName="hoten" />
+          </cds-input>
+        </div>
+        <div cds-layout="grid gap:lg">
+          <cds-input cds-layout="col@xs:6 col@sm:4">
+            <label for="tuoi">Tuổi</label>
+            <input type="number" placeholder="tuổi" formControlName="tuoi" />
+          </cds-input>
+          <cds-select cds-layout="col@xs:6 col@sm:4">
+            <label for="sex">Phái</label>
+            <select formControlName="sex">
+              <option>Nam</option>
+              <option>Nữ</option>
+            </select>
+          </cds-select>
+          <cds-input cds-layout="col@xs:6 col@sm:4">
+            <label for="phone">Số điện thoại</label>
+            <input type="number" placeholder="phone" formControlName="phone" />
+          </cds-input>
+        </div>
+        <cds-input>
+          <label for="addr">Địa chỉ</label>
+          <input type="text" placeholder="1234 Main St." formControlName="addr" />
+        </cds-input>
+        <cds-input>
+          <label for="email">email</label>
+          <input type="email" placeholder="you@example.com" formControlName="email" />
+        </cds-input>
+        <div cds-layout="grid gap:lg">
+
+          <cds-input cds-layout="col@xs:6 col@sm:8">
+            <label for="role">Chức vụ</label>
+            <input type="text" placeholder="chức vụ" formControlName="role" />
+          </cds-input>
+          <cds-select cds-layout="col@xs:6 col@sm:4">
+            <label for="status">Trạng thái</label>
+            <select formControlName="status">
+              <option>Còn làm việc</option>
+              <option>Hết hợp đồng</option>
+            </select>
+          </cds-select>
+        </div>
+      </cds-form-group>
+    </form>
+  </cds-modal-content>
+  <cds-modal-actions>
+    <cds-button (click)="modalOpen = false">Hủy</cds-button>
+    <cds-button status="success" (click)="luuNhanVien()">Lưu</cds-button>
+  </cds-modal-actions>
+</cds-modal>
+
+
+<!-- </section> -->

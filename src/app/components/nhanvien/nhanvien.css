@@ -1,0 +1,121 @@
+/* @import '~@cds/core/styles/theme.dark.min.css'; */
+
+
+::ng-deep .form-full-width {
+  width: 100%;
+}
+
+::ng-deep .form-full-width label {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+::ng-deep .form-full-width input[cds-text] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+::ng-deep cds-modal::part(panel) {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+::ng-deep cds-modal::part(header) {
+  background-color: #1e293b;
+  color: white;
+}
+
+::ng-deep cds-modal-header {
+  background-color: transparent;
+  /* tránh bị chồng màu */
+  font-size: 16px;
+}
+
+:host::ng-deep span.chu {
+  font: 13px bolder Georgia, serif;
+  /* font-size: 13px; */
+  text-transform: uppercase;
+  /*margin-top: 5px;*/
+  word-spacing: 3px;
+  letter-spacing: 1px;
+  color: white;
+  /* color: darkcyan; */
+  text-shadow: 1px 1px 2px #aeaeb1;
+  margin-top: 0px;
+  /*text-shadow: 0px 0px 1px #003cb3;*/
+}
+
+button {
+  padding: 4px 10px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.active-page {
+  font-weight: bold;
+  background: #007acc;
+  color: white;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  margin: 0 2px;
+  color: var(--cds-global-color-blue-700);
+  /* hoặc --cds-global-color-danger-700 */
+}
+
+.btn-icon:hover {
+  background-color: var(--cds-global-color-blue-100);
+  /* hoặc danger-100 cho nút xoá */
+  border-radius: 4px;
+}
+
+.btn-danger {
+  color: red !important;
+}
+
+
+
+.btn-danger:hover {
+  background-color: var(--cds-global-color-blue-100);
+  /* hoặc danger-100 cho nút xoá */
+  border-radius: 4px;
+}
+
+.text-danger cds-icon {
+  color: var(--cds-global-color-danger-700);
+  fill: var(--cds-global-color-danger-700);
+}
+
+.text-primary cds-icon {
+  color: var(--cds-global-color-blue-700);
+}
+
+.show-pages {
+  --color: var(--cds-alias-status-neutral);
+}
+
+.show-pages .active {
+  --background: var(--cds-alias-status-neutral);
+  --color: white;
+}
+
+.outline-pagination-items cds-pagination-button {
+  border: 1px solid #666666;
+  --padding: 0;
+}
+
+.show-pages cds-pagination-button {
+  --padding: 6px;
+  border-radius: 4px;
+}

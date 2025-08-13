@@ -1,0 +1,83 @@
+/* You can add global styles to this file, and also import other style files */
+/* @import '~@cds/core/styles/theme.dark.min.css'; */
+@import '@cds/core/global.min.css';
+@import '@cds/city/css/bundles/default.min.css';
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+html, body {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+/* body[cds-theme] {
+  --cds-alias-object-app-background: #334155;
+  background-color: var(--cds-alias-object-app-background);
+  color: var(--cds-global-typography-color-100);
+  font-family: var(--cds-global-typography-font-family);
+  transition: background 0.3s ease, color 0.3s ease;
+} */
+
+/* Link style */
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+a.active {
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 4px;
+  color: #d4e6f5;
+}
+
+/* Table style */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  /* background-color: white; */
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+thead {
+  background-color: #1e293b;
+  color: white;
+}
+th, td {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  text-align: left;
+  color: white;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+/* Scrollbar đẹp cho main content */
+main::-webkit-scrollbar {
+  width: 8px;
+}
+main::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 4px;
+}
+table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.1); /* Màu nền khi hover */
+  cursor: pointer; /* Tùy chọn: hiển thị dấu tay */
+}
+/* :root {
+  --cds-modal-header-color: white;       
+  --cds-modal-header-background: #003366; 
+} */
+cds-modal-header{
+  background-color: #003366;
+  color: white;
+  font-weight: bold;
+}

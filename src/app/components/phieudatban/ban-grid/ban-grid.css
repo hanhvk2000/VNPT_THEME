@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+.table-container {
+  max-height: 300px;
+  overflow-y: auto;
+  /* border: 1px solid #ccc; */
+}
+
+.grid-table {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr); 
+  gap: 5px;
+}
+
+.cell-icon {
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  color: white;
+
+  &.status-available {
+    background-color: #2ecc71; 
+  }
+
+  &.status-booked {
+    background-color:#c05e08; 
+  }
+
+  &.status-pending {
+    background-color:  #ebce5d; 
+  }
+
+  .ban-label {
+    font-size: 14px;
+    margin-top: 5px;
+  }
+}
+legend {
+  display: inline-block;
+  background-color: #0886a5;   
+  color: white;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.6rem;
+  border-radius: 1rem;         
+  font-weight: 300;
+  margin-left: 1rem;           
+  transform: translateY(-0.05rem); 
+  position: relative;
+  z-index: 1;
+}
+fieldset {
+  border: 1px solid #c8c8c8;
+  border-radius: 0.5rem;
+  padding: 1rem 1rem 1rem 1rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+}

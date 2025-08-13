@@ -1,0 +1,25 @@
+<cds-card style="width: 360px; margin: 100px auto;">
+  <cds-card-header>
+    <h3>Đăng nhập hệ thống</h3>
+  </cds-card-header>
+
+  <cds-card-content>
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <cds-input>
+        <label for="username">Tên đăng nhập</label>
+        <input id="username" name="username" [(ngModel)]="username" required />
+      </cds-input>
+
+      <cds-input>
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" [(ngModel)]="password" required />
+      </cds-input>
+
+      <cds-button type="submit" status="primary" [disabled]="loginForm.invalid">Đăng nhập</cds-button>
+    </form>
+
+    <cds-alert *ngIf="errorMessage" status="danger" closable>
+      {{ errorMessage }}
+    </cds-alert>
+  </cds-card-content>
+</cds-card>

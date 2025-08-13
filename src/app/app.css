@@ -1,0 +1,27 @@
+.h-screen {
+  height: 100vh;
+}
+.flex-1 {
+  flex: 1;
+}
+.p-4 {
+  padding: 1rem;
+}
+.border-r {
+  border-right: 1px solid #ccc;
+}
+.w-60 {
+  width: 15rem;
+}
+cds-navigation-group.active {
+  outline: 2px solid #033a74;
+  background-color: rgba(3, 22, 43, 0.05);
+}
+/* cds-navigation-group[expanded]::part(navigation-group) {
+  background: yellow;
+} */
+ /* cds-navigation-group[data-active="true"]::part(navigation-group) {
+  background-color: rgba(3, 22, 43, 0.05);
+  border-left: 3px solid #033a74;
+   outline: 2px solid #033a74;
+} */

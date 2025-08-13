@@ -1,0 +1,52 @@
+<cds-card class="p-5">
+  <cds-card-header>
+    <h3>Đặt bàn ăn</h3>
+  </cds-card-header>
+  <cds-card-content>
+    <cds-form-group layout="vertical" cds-layout="container:md">
+    <form >
+      <div cds-layout="grid cols:6 gap:md">
+        <cds-input layout="vertical">
+          <label>Tên khách hàng</label>
+          <input type="text" [(ngModel)]="form.tenKhachHang" name="tenKhachHang" required />
+        </cds-input>
+
+        <cds-date layout="vertical">
+          <label>Ngày đặt</label>
+          <input type="date" [(ngModel)]="form.ngayDat" name="ngayDat" required />
+        </cds-date>
+      </div>
+      <div cds-layout="grid cols:6 gap:md">
+        <cds-time layout="vertical">
+          <label>Giờ đặt</label>
+          <input type="time" [(ngModel)]="form.gioDat" name="gioDat" required />
+           <cds-control-message>disabled message</cds-control-message>
+        </cds-time>
+
+        <cds-number layout="vertical">
+          <label>Số người</label>
+          <input type="number" [(ngModel)]="form.soNguoi" name="soNguoi" min="1" required />
+        </cds-number>
+      </div>
+    </form>
+</cds-form-group>
+    <h4 class="mt-6 mb-2">Chọn bàn ăn:</h4>
+    <div class="grid grid-cols-4 gap-4">
+      <cds-card *ngFor="let ban of listBan" class="ban-item" [ngClass]="{
+          'bg-green': ban.TrangThai === 'chuadat',
+          'bg-yellow': ban.TrangThai === 'dadat',
+          'bg-red': ban.TrangThai === 'pending',
+          'selected': isSelected(ban)
+        }" (click)="toggleSelect(ban)">
+        <cds-card-header>{{ ban.TenBan }}</cds-card-header>
+        <cds-card-content>
+          Trạng thái: <strong>{{ ban.TrangThai }}</strong>
+        </cds-card-content>
+      </cds-card>
+    </div>
+
+    <div class="mt-6">
+      <cds-button status="primary" (click)="submit()">Gửi phiếu đặt bàn</cds-button>
+    </div>
+  </cds-card-content>
+</cds-card>

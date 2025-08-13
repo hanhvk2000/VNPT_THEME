@@ -1,0 +1,38 @@
+
+
+<table cds-table="border:row border:outside compact"  class="table table-bordered table-striped w-full text-sm">
+      <!-- <caption>
+        Largest moons in the solar system
+      </caption> -->
+      <thead class="bg-gray-100 text-left">
+        <tr>
+          <th>#</th>
+          <th>Tên KH</th>
+          <th>Ngày</th>
+          <th>Giờ</th>
+          <th>Bàn</th>
+          <th>Số người</th>
+          <th>Thời hạn</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let nv of danhSach ; let i = index">
+          <td>{{ i + 1 + (currentPage - 1) * pageSize }}</td>
+          <td>{{ nv.tenKhach }}</td>
+          <td>{{ nv.ngayDat }}</td>
+          <td>{{ nv.gioDat }}</td>
+          <td>{{ nv.ban }}</td>
+          <td>{{ nv.soNguoi }}</td>
+          <td>{{ nv.thoiHan }}</td>
+          <td>
+            <button class="btn-icon" (click)="onEdit(nv)" title="Chỉnh sửa">
+              <cds-icon shape="note" solid></cds-icon>
+            </button>
+            <button class="btn-icon btn-danger" (click)="onDelete(nv)" title="Xoá">
+              <cds-icon shape="trash" solid class="icon-danger"></cds-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>

@@ -1,0 +1,219 @@
+ <div style="position: absolute; inset: 0; display: flex;">
+    <cds-navigation [expanded]="isExpanded"  #nav>
+      <cds-navigation-start >Root Start</cds-navigation-start>
+      <cds-navigation-item>
+        <a href="#">
+          <cds-icon shape="home" size="sm"></cds-icon>
+          Home
+        </a>
+      </cds-navigation-item>
+      <cds-navigation-group [expanded]="isAccountExpanded" data-id="account" >
+        <cds-navigation-start>
+          <cds-icon shape="applications" size="sm"></cds-icon>
+        Quản trị
+        </cds-navigation-start>
+        <cds-navigation-item>
+          <a routerLink="/khachhang" routerLinkActive="active">
+            <cds-icon shape="dashboard" size="sm"></cds-icon>
+            Khách hàng
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a routerLink="/ban" routerLinkActive="active">
+            <cds-icon shape="line-chart" size="sm"></cds-icon>
+            Bàn
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a routerLink="/nhanvien" routerLinkActive="active">
+            <cds-icon shape="user" size="sm"></cds-icon>
+            Nhân viên
+          </a>
+        </cds-navigation-item>
+      </cds-navigation-group>
+      <cds-navigation-group  [expanded]="isSettingsExpanded" data-id="settings" [attr.active]="isSettingsExpanded ? '' : null" >
+        <cds-navigation-start>
+          <cds-icon shape="user" size="sm"></cds-icon>
+          Nghiệp vụ
+        </cds-navigation-start>
+        <cds-navigation-item>
+          <a routerLink="/datban" routerLinkActive="active">
+            <cds-icon shape="user" size="sm"></cds-icon>
+            Đặt bàn
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item active>
+          <a href="#">
+            <cds-icon shape="user" size="sm"></cds-icon>
+            Melissa
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a href="#">
+            <cds-icon shape="user" size="sm"></cds-icon>
+            Harry
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a href="#">
+            <cds-icon shape="user" size="sm"></cds-icon>
+            Hermione
+          </a>
+        </cds-navigation-item>
+      </cds-navigation-group>
+      <cds-navigation-item>
+        <a href="#">
+          <cds-icon shape="help-info" size="sm"></cds-icon>
+          Help
+        </a>
+      </cds-navigation-item>
+      <cds-navigation-item>
+        <a href="#">
+          <cds-icon shape="file" size="sm"></cds-icon>
+          Documentation
+        </a>
+      </cds-navigation-item>
+      <cds-navigation-item slot="cds-navigation-end">
+        <a href="#">
+          <cds-icon shape="cog" size="sm"></cds-icon>
+          Configuration
+        </a>
+      </cds-navigation-item>
+    </cds-navigation>
+    <main cds-layout="vertical align:horizontal-stretch" style="height: 100vh">
+        <router-outlet></router-outlet>
+        <app-confirm-delete></app-confirm-delete>
+      </main>
+    <!-- <section style="height: 100%; width: 100%; padding: 12px;">
+      <a href="#" cds-text="link">Application content link</a>
+    </section> -->
+  </div>
+
+
+
+<!-- <ng-container *ngIf="isLoginPage(); else dashboardLayout">
+  <router-outlet></router-outlet>
+</ng-container>
+<ng-template #dashboardLayout>
+  <div style="height: 500px" cds-layout="vertical gap:md">
+    <a href="#">
+      <cds-icon shape="image" solid size="xl"></cds-icon>
+      Application Inc.
+    </a>
+    <div cds-layout="horizontal wrap:none" style="height: 100%">
+      <cds-navigation [expanded]="isExpanded" (expandedChange)="onExpandedChange($event)">
+        <cds-navigation-start>Root Start</cds-navigation-start>
+        <cds-navigation-item active>
+          <a routerLink="/home" routerLinkActive="active">
+            <cds-icon shape="home" size="sm"></cds-icon>
+            Home
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a href="#">
+            <cds-icon shape="applications" size="sm"></cds-icon>
+            Account
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a routerLink="/nhanvien" routerLinkActive="active">
+            <cds-icon shape="user" size="sm"></cds-icon>
+            People
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a routerLink="/ban" routerLinkActive="active">
+            <cds-icon shape="help-info" size="sm"></cds-icon>
+            Bàn
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item >
+          <a routerLink="/khachhang" routerLinkActive="active">
+            <cds-icon shape="cog" size="sm"></cds-icon>
+            Khách hàng
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a href="#">
+            <cds-icon shape="file" size="sm"></cds-icon>
+            Documentation
+          </a>
+        </cds-navigation-item>
+      </cds-navigation>
+      <main cds-layout="vertical p:lg" class="flex-1 overflow-auto">
+        <router-outlet></router-outlet>
+        <app-confirm-delete></app-confirm-delete>
+      </main>
+       <cds-demo layout style="height: 100%; width:  100%;">
+        <a href="#">Application content link</a>
+      </cds-demo> 
+    </div>
+  </div>
+</ng-template> -->
+
+
+
+<!-- <ng-container *ngIf="isLoginPage(); else dashboardLayout">
+  <router-outlet></router-outlet>
+</ng-container>
+
+<ng-template #dashboardLayout>
+  <cds-layout vertical="true" class="h-screen">
+    
+    <cds-header>
+      <cds-header-branding>
+        <cds-icon shape="dashboard" solid></cds-icon>
+        <span class="ml-2">My Dashboard</span>
+      </cds-header-branding>
+    </cds-header>
+
+
+    <cds-layout horizontal="true" class="flex-1">
+     
+      <div cds-layout="horizontal wrap:none" style="height: 100%">
+      <cds-navigation expanded cds-layout="">
+        <cds-navigation-item active>
+          <a href="#">
+            <cds-icon shape="home" size="sm"></cds-icon>
+            Home
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a href="#">
+            <cds-icon shape="applications" size="sm"></cds-icon>
+            Account
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a routerLink="/nhanvien">
+            <cds-icon shape="user" size="sm"></cds-icon>
+            Nhân viên
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a href="#">
+            <cds-icon shape="help-info" size="sm"></cds-icon>
+            Help
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item >
+          <a href="#">
+            <cds-icon shape="cog" size="sm"></cds-icon>
+            Service
+          </a>
+        </cds-navigation-item>
+        <cds-navigation-item>
+          <a href="#">
+            <cds-icon shape="file" size="sm"></cds-icon>
+            Documentation
+          </a>
+        </cds-navigation-item>
+      </cds-navigation>
+     </div>
+    
+      <main cds-layout="vertical p:lg" class="flex-1 overflow-auto">
+        <router-outlet></router-outlet>
+      </main>
+    </cds-layout>
+  </cds-layout>
+</ng-template> -->

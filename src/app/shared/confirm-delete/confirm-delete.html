@@ -1,0 +1,7 @@
+<cds-modal *ngIf="isOpen" [open]="isOpen" (closeChange)="cancel()">
+      <cds-modal-header>Xác nhận xóa</cds-modal-header>
+      <cds-modal-content>{{ message }}</cds-modal-content>
+      <cds-modal-actions>
+        <cds-button status="danger" (click)="confirm()">Xóa</cds-button>
+        <cds-button action="outline" (click)="cancel()">Hủy</cds-button>
+      </cds-modal-actions>

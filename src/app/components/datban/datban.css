@@ -1,0 +1,27 @@
+.ban-item {
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+
+  &.bg-green {
+    background-color: #d9fdd3;
+  }
+
+  &.bg-yellow {
+    background-color: #fff3cd;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  &.bg-red {
+    background-color: #f8d7da;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  &.selected {
+    border-color: #007cbb;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.3);
+  }
+}

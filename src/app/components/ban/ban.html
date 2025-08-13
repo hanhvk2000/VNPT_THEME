@@ -1,0 +1,116 @@
+<!-- <section cds-theme="dark" cds-layout="vertical gap:lg"> -->
+<cds-card class="p-4 w-full">
+    <cds-card-header class="text-lg font-semibold mb-2">
+        <span class="chu">
+            <cds-icon shape="user" size="sm" status="info"></cds-icon>&nbsp;Danh sách bàn
+        </span>
+    </cds-card-header>
+    <cds-card-content>
+        <div class="toolbar">
+            <cds-button status="success" size="sm" (click)="onAdd()">
+                <cds-icon shape="plus" solid></cds-icon>Thêm
+            </cds-button>
+        </div>
+        <table cds-table="border:row border:outside compact" class="table table-bordered table-striped w-full text-sm">
+            <!-- <caption>
+        Largest moons in the solar system
+      </caption> -->
+            <thead class="bg-gray-100 text-left">
+                <tr>
+                    <th>#</th>
+                    <th>Mã Bàn</th>
+                    <th>Tên bàn</th>
+                    <th>Loại bàn</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let nv of danhSachBan ; let i = index">
+                    <td>{{ i + 1 + (currentPage - 1) * pageSize }}</td>
+                    <td>{{ nv.MaBan }}</td>
+                    <td>{{ nv.TenBan }}</td>
+                    <td>{{ nv.MaLoai }}</td>
+                    <td>
+                        <cds-badge status="success">{{ nv.TrangThai }}</cds-badge>
+                    </td>
+                    <td>
+                        <button class="btn-icon" (click)="onEdit(nv)" title="Chỉnh sửa">
+                            <cds-icon shape="note" solid></cds-icon>
+                        </button>
+                        <button class="btn-icon btn-danger" (click)="onDelete(nv)" title="Xoá">
+                            <cds-icon shape="trash" solid class="icon-danger"></cds-icon>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </cds-card-content>
+    <cds-card-footer class="d-flex justify-content-end">
+        <div cds-layout="m-y:lg">
+            <cds-pagination aria-label="pagination" class="show-pages outline-pagination-items">
+                <cds-pagination-button action="first" aria-label="go to first" [disabled]="currentPage === 1"
+                    (click)="goToFirst()"></cds-pagination-button>
+                <cds-pagination-button action="prev" aria-label="go to previous" [disabled]="currentPage === 1"
+                    (click)="goToPrevious()"></cds-pagination-button>
+                <span aria-label="current page">{{ currentPage }} / {{ totalPages }}</span>
+                <cds-pagination-button action="next" aria-label="go to next" [disabled]="currentPage === totalPages"
+                    (click)="goToNext()"></cds-pagination-button>
+                <cds-pagination-button action="last" aria-label="go to last" [disabled]="currentPage === totalPages"
+                    (click)="goToLast()"></cds-pagination-button>
+            </cds-pagination>
+        </div>
+    </cds-card-footer>
+</cds-card>
+
+<cds-modal *ngIf="modalOpen" (closeChange)="modalOpen = false">
+    <cds-modal-header>
+        <div class="custom-modal-header">
+            <cds-icon shape="plus-circle" solid></cds-icon>
+            {{ isEdit ? 'Sửa bàn' : 'Thêm bàn' }}
+        </div>
+    </cds-modal-header>
+    <cds-modal-content>
+        <form [formGroup]="frmBan">
+            <cds-form-group layout="vertical" cds-layout="container:sm">
+                <div cds-layout="grid  gap:lg">
+                    <cds-input cds-layout="col@xs:6 col@sm:4">
+                        <label for="ma">Mã Bàn</label>
+                        <input type="text" placeholder="Mã bàn" formControlName="maBan" readonly />
+                    </cds-input>
+                    <cds-input cds-layout="col@xs:6 col@sm:8">
+                        <label for="hoten">Tên bàn</label>
+                        <input type="text" formControlName="tenBan" />
+                    </cds-input>
+                </div>
+                <div cds-layout="grid gap:lg">
+                    <cds-select cds-layout="col@xs:6 col@sm:4">
+                        <label for="loaiBan">Loại Bàn</label>
+                        <select formControlName="loaiBan">
+                            <option *ngFor="let s of loaiBan" [value]="s.MaLoai">
+                                {{ s.TenLoai }}
+                            </option>
+                        </select>
+                    </cds-select>
+                    <cds-select cds-layout="col@xs:6 col@sm:4">
+                        <label for="status">Trạng thái</label>
+                        <select formControlName="status">
+                            <option>Đã đặt</option>
+                            <option>Chưa đặt</option>
+                        </select>
+                    </cds-select>
+
+
+
+                </div>
+            </cds-form-group>
+        </form>
+    </cds-modal-content>
+    <cds-modal-actions>
+        <cds-button (click)="modalOpen = false">Hủy</cds-button>
+        <cds-button status="success" (click)="luuNhanVien()">Lưu</cds-button>
+    </cds-modal-actions>
+</cds-modal>
+
+
+<!-- </section> -->
